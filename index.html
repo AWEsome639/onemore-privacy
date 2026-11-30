@@ -66,7 +66,7 @@ a{color:var(--accent)}
 
 <li>这些数据**不会离开你的手机**</li>
 <li>**卸载应用即彻底删除**，我们无法恢复，也不会保留副本</li>
-<li>我们**没有能力**读取它们（没有服务器、没有账号系统、没有云端同步）</li>
+<li>我们**没有能力**读取它们（没有服务器、没有自建账号系统、没有云端同步）</li>
 
 <hr>
 
@@ -75,19 +75,21 @@ a{color:var(--accent)}
 <p>本应用在 <code>module.json5</code> 中声明 <strong>3 个权限</strong>，全部有明确用途，<strong>没有一个用于收集信息</strong>：</p>
 
 <table><tr><th>权限</th><th>用途</th><th>什么时候用</th></tr></table><p>|---|---|---|</p>
-<table><tr><th>`ohos.permission.INTERNET`</th><th>**仅用于「局域网对战」** —— 和同一 Wi-Fi 下的另一台设备直接通信（UDP 广播）</th><th>**只在你主动开房间或加入房间时**</th></tr><tr><th>`ohos.permission.GET_WIFI_INFO`</th><th>读取当前 Wi-Fi 名称，用于**判断两台设备是否在同一网络**，好让局域网对战能连上</th><th>同上</th></tr><tr><th>`ohos.permission.VIBRATE`</th><th>答题正确 / 游戏结束时**轻轻震一下**（可在设置里关闭）</th><th>游戏过程中</th></tr></table>
+<table><tr><th>`ohos.permission.INTERNET`</th><th>**「局域网对战」的设备间通信，以及华为游戏服务的账号校验**（见第三节）</th><th>**开局域对战时；账号校验发生在应用启动时**</th></tr><tr><th>`ohos.permission.GET_WIFI_INFO`</th><th>读取当前 Wi-Fi 名称，用于**判断两台设备是否在同一网络**，好让局域网对战能连上</th><th>同上</th></tr><tr><th>`ohos.permission.VIBRATE`</th><th>答题正确 / 游戏结束时**轻轻震一下**（可在设置里关闭）</th><th>游戏过程中</th></tr></table>
 <h3>⚠️ 特别说明：关于「联网」</h3>
 
-<li>**本应用不连接任何互联网服务器**，没有后端、没有 API、没有云服务</li>
-<li>那个 `INTERNET` 权限**只被用于局域网内的设备间通信**（同一个 Wi-Fi 内）</li>
-<li>**你不开局域网对战 ⇒ 应用的任何功能都不会用到网络**</li>
+<li>**本应用没有自建后端、没有 API、没有云服务**；除「华为游戏服务的账号校验」外，不连接任何互联网服务器</li>
+<li>那个 `INTERNET` 权限用于**局域网内设备间通信**（同一个 Wi-Fi）与**华为游戏服务的账号校验**</li>
+<li>**不开局域网对战、账号校验也走不通时，应用其余功能照常离线可用**</li>
 <li>**飞行模式下，355 款游戏全部可以正常玩**</li>
 
 <hr>
 
 <h2>三、第三方 SDK</h2>
 
-<p><strong>本应用不集成任何第三方 SDK。</strong></p>
+<p><strong>本应用只集成了一个第三方组件：华为 Game Service Kit</strong>（用于应用启动时的本地账号校验，是华为应用市场对游戏类目的合规要求）。该组件不向开发者回传你的个人信息，也不含广告、统计或崩溃上报功能。</p>
+
+<p>除上述组件外，不集成任何其他第三方 SDK：</p>
 
 <li>❌ 无广告 SDK（应用内**没有广告**）</li>
 <li>❌ 无统计分析 SDK（如友盟、神策、Google Analytics）</li>

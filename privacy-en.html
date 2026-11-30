@@ -32,7 +32,7 @@ a{color:var(--accent)}
 
 <p><strong>Effective date</strong>: October 13, 2026</p>
 <p><strong>Last updated</strong>: October 13, 2026</p>
-<p><strong>App</strong>: &quot;一局&quot; (One More) — bundle ID <code>com.andrewoscar.onemore</code></p>
+<p><strong>App</strong>: <strong>One More</strong> — bundle ID <code>com.andrewoscar.onemore</code></p>
 <p><strong>Developer</strong>: Andrew Oscar</p>
 <p><strong>Contact</strong>: andrew680701@outlook.com</p>
 
@@ -68,7 +68,7 @@ a{color:var(--accent)}
 
 <li>This data **never leaves your phone**</li>
 <li>**Uninstalling the app deletes it permanently** — we keep no copy and cannot restore it</li>
-<li>We have **no ability** to read it (no server, no accounts, no cloud sync)</li>
+<li>We have **no ability** to read it (no server, no self-built account system, no cloud sync)</li>
 
 <hr>
 
@@ -78,19 +78,21 @@ a{color:var(--accent)}
 <p>and <strong>none is used to collect information</strong>:</p>
 
 <table><tr><th>Permission</th><th>Purpose</th><th>When it is used</th></tr></table><p>|---|---|---|</p>
-<table><tr><th>`ohos.permission.INTERNET`</th><th>**Only for LAN multiplayer** — direct device-to-device communication with another device on the same Wi-Fi (UDP broadcast)</th><th>**Only when you host or join a room**</th></tr><tr><th>`ohos.permission.GET_WIFI_INFO`</th><th>Reads the current Wi-Fi name to check whether two devices are on the same network, so LAN play can connect</th><th>Same as above</th></tr><tr><th>`ohos.permission.VIBRATE`</th><th>A short vibration on a correct answer or when a game ends (can be turned off in Settings)</th><th>During gameplay</th></tr></table>
+<table><tr><th>`ohos.permission.INTERNET`</th><th>**LAN multiplayer traffic, plus Huawei Game Service account verification** (see section 3)</th><th>**When you host or join a LAN match; verification runs at app start**</th></tr><tr><th>`ohos.permission.GET_WIFI_INFO`</th><th>Reads the current Wi-Fi name to check whether two devices are on the same network, so LAN play can connect</th><th>Same as above</th></tr><tr><th>`ohos.permission.VIBRATE`</th><th>A short vibration on a correct answer or when a game ends (can be turned off in Settings)</th><th>During gameplay</th></tr></table>
 <h3>⚠️ A note about &quot;network access&quot;</h3>
 
-<li>**This app does not connect to any internet server.** There is no backend, no API, no cloud service.</li>
-<li>The `INTERNET` permission is used **solely for local device-to-device communication** (within one Wi-Fi network).</li>
-<li>**If you never start a LAN match, no feature of this app uses the network at all.**</li>
+<li>**This app has no backend of its own** — no API, no cloud service. Apart from Huawei Game Service account verification, it does not connect to any internet server.</li>
+<li>The `INTERNET` permission is used for **local device-to-device communication** (within one Wi-Fi network) and for **Huawei Game Service account verification**.</li>
+<li>**If you never start a LAN match and account verification is unavailable, every other feature still works fully offline.**</li>
 <li>**In aeroplane mode, all 355 games work normally.**</li>
 
 <hr>
 
 <h2>3. Third-party SDKs</h2>
 
-<p><strong>This app includes no third-party SDKs.</strong></p>
+<p><strong>This app includes exactly one third-party component: Huawei Game Service Kit</strong>, used for local account verification at app start (a Huawei AppGallery requirement for games). It sends no personal information to the developer and contains no advertising, analytics or crash-reporting features.</p>
+
+<p>Apart from that component, no third-party SDKs are included:</p>
 
 <li>❌ No advertising SDK (the app contains **no ads**)</li>
 <li>❌ No analytics SDK (e.g. Umeng, Sensors, Google Analytics)</li>

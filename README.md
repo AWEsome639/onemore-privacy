@@ -21,4 +21,4 @@ HarmonyOS 版「One More」（包名 `com.andrewoscar.onemore`）
 
 ---
 
-维护者：**Andrew Oscar（王子乐）** · 南方科技大学
+维护者：**Zile WANG · 王子乐**（自取英文名 Andrew Oscar） · 南方科技大学

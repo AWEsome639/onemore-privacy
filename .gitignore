@@ -1,0 +1,7 @@
+# Static privacy-policy pages (index.html / privacy-en.html), no build step.
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*~

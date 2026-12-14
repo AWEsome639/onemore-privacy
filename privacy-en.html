@@ -63,12 +63,12 @@ a{color:var(--accent)}
 <h3>1.2 Where your game data lives</h3>
 
 <p>Your level, XP, completion records, favourites, achievements and settings</p>
-<p>(language / accent colour / layout mode) are stored **locally in the app&#x27;s private</p>
-<p>directory on your device** (HarmonyOS <code>preferences</code> storage).</p>
+<p>(language / accent colour / layout mode) are stored <strong>locally in the app&#x27;s private</p>
+<p>directory on your device</strong> (HarmonyOS <code>preferences</code> storage).</p>
 
-<li>This data **never leaves your phone**</li>
-<li>**Uninstalling the app deletes it permanently** — we keep no copy and cannot restore it</li>
-<li>We have **no ability** to read it (no server, no self-built account system, no cloud sync)</li>
+<li>This data <strong>never leaves your phone</strong></li>
+<li><strong>Uninstalling the app deletes it permanently</strong> — we keep no copy and cannot restore it</li>
+<li>We have <strong>no ability</strong> to read it (no server, no self-built account system, no cloud sync)</li>
 
 <hr>
 
@@ -77,14 +77,13 @@ a{color:var(--accent)}
 <p>The app declares <strong>three permissions</strong> in <code>module.json5</code>. Every one has a specific purpose,</p>
 <p>and <strong>none is used to collect information</strong>:</p>
 
-<table><tr><th>Permission</th><th>Purpose</th><th>When it is used</th></tr></table><p>|---|---|---|</p>
-<table><tr><th>`ohos.permission.INTERNET`</th><th>**LAN multiplayer traffic, plus Huawei Game Service account verification** (see section 3)</th><th>**When you host or join a LAN match; verification runs at app start**</th></tr><tr><th>`ohos.permission.GET_WIFI_INFO`</th><th>Reads the current Wi-Fi name to check whether two devices are on the same network, so LAN play can connect</th><th>Same as above</th></tr><tr><th>`ohos.permission.VIBRATE`</th><th>A short vibration on a correct answer or when a game ends (can be turned off in Settings)</th><th>During gameplay</th></tr></table>
+<table><tr><th>Permission</th><th>Purpose</th><th>When it is used</th></tr></table><table><tr><th><code>ohos.permission.INTERNET</code></th><th><strong>LAN multiplayer traffic, plus Huawei Game Service account verification</strong> (see section 3)</th><th><strong>When you host or join a LAN match; verification runs at app start</strong></th></tr><tr><th><code>ohos.permission.GET_WIFI_INFO</code></th><th>Reads the current Wi-Fi name to check whether two devices are on the same network, so LAN play can connect</th><th>Same as above</th></tr><tr><th><code>ohos.permission.VIBRATE</code></th><th>A short vibration on a correct answer or when a game ends (can be turned off in Settings)</th><th>During gameplay</th></tr></table>
 <h3>⚠️ A note about &quot;network access&quot;</h3>
 
-<li>**This app has no backend of its own** — no API, no cloud service. Apart from Huawei Game Service account verification, it does not connect to any internet server.</li>
-<li>The `INTERNET` permission is used for **local device-to-device communication** (within one Wi-Fi network) and for **Huawei Game Service account verification**.</li>
-<li>**If you never start a LAN match and account verification is unavailable, every other feature still works fully offline.**</li>
-<li>**In aeroplane mode, all 355 games work normally.**</li>
+<li><strong>This app has no backend of its own</strong> — no API, no cloud service. Apart from Huawei Game Service account verification, it does not connect to any internet server.</li>
+<li>The <code>INTERNET</code> permission is used for <strong>local device-to-device communication</strong> (within one Wi-Fi network) and for <strong>Huawei Game Service account verification</strong>.</li>
+<li><strong>If you never start a LAN match and account verification is unavailable, every other feature still works fully offline.</strong></li>
+<li><strong>In aeroplane mode, all 355 games work normally.</strong></li>
 
 <hr>
 
@@ -94,7 +93,7 @@ a{color:var(--accent)}
 
 <p>Apart from that component, no third-party SDKs are included:</p>
 
-<li>❌ No advertising SDK (the app contains **no ads**)</li>
+<li>❌ No advertising SDK (the app contains <strong>no ads</strong>)</li>
 <li>❌ No analytics SDK (e.g. Umeng, Sensors, Google Analytics)</li>
 <li>❌ No crash-reporting SDK (e.g. Bugly, Firebase Crashlytics)</li>
 <li>❌ No push-notification SDK</li>
@@ -114,13 +113,13 @@ a{color:var(--accent)}
 
 <h2>5. Data security</h2>
 
-<li>Your data **exists only on your own device** ⇒ there is **no risk of interception in transit</li>
-<p>  or of a server being breached**</p>
-<li>LAN matches transmit **only the current game state** (e.g. a move, or a race finish time):</li>
+<li>Your data <strong>exists only on your own device</strong> ⇒ there is <strong>no risk of interception in transit</li>
+<p>  or of a server being breached</strong></p>
+<li>LAN matches transmit <strong>only the current game state</strong> (e.g. a move, or a race finish time):</li>
 <p>  - sent by <strong>UDP broadcast directly to the other device</strong> on the <strong>same local network</strong></p>
 <p>  - <strong>never through any relay server</strong></p>
 <p>  - <strong>discarded when the match ends — never written to disk, never uploaded</strong></p>
-<li>The app **does not request storage permissions** and cannot read any of your files</li>
+<li>The app <strong>does not request storage permissions</strong> and cannot read any of your files</li>
 
 <hr>
 
@@ -128,8 +127,7 @@ a{color:var(--accent)}
 
 <p>Because <strong>we collect none of your information</strong>, the following rights hold by construction:</p>
 
-<table><tr><th>Right</th><th>How it is satisfied</th></tr></table><p>|---|---|</p>
-<table><tr><th>**To know**</th><th>This policy states everything</th></tr><tr><th>**To erasure**</th><th>**Uninstall the app** to permanently delete all local records</th></tr><tr><th>**To object**</th><th>Do not use LAN multiplayer ⇒ no network permission is ever needed</th></tr><tr><th>**To rectification**</th><th>Settings lets you change anything, and &quot;Reset progress&quot; clears all records</th></tr></table>
+<table><tr><th>Right</th><th>How it is satisfied</th></tr></table><table><tr><th><strong>To know</strong></th><th>This policy states everything</th></tr><tr><th><strong>To erasure</strong></th><th><strong>Uninstall the app</strong> to permanently delete all local records</th></tr><tr><th><strong>To object</strong></th><th>Do not use LAN multiplayer ⇒ no network permission is ever needed</th></tr><tr><th><strong>To rectification</strong></th><th>Settings lets you change anything, and &quot;Reset progress&quot; clears all records</th></tr></table>
 <hr>
 
 <h2>7. Changes to this policy</h2>
@@ -153,7 +151,7 @@ a{color:var(--accent)}
 
 <hr>
 
-<p>*This policy applies to the HarmonyOS version of One More.*</p>
+<p><em>This policy applies to the HarmonyOS version of One More.</em></p>
 
 </body>
 </html>

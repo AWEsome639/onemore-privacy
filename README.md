@@ -1,5 +1,9 @@
 # One More · Privacy Policy
 
+<p align="center">
+  <img src="https://aka.doubaocdn.com/s/G9RlvyIN62" width="100%" alt="一个封闭的空盒，外部的光线在边界处停下">
+</p>
+
 **「One More」(一局)** 的隐私政策公开托管地址。
 
 - 中文：<https://awesome639.github.io/onemore-privacy/>
